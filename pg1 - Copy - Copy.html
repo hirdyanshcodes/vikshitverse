@@ -1,0 +1,189 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>ViksitVerse-JoinTheMovement</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+			<div id="page-wrapper">
+					<header id="header">
+						<h1><a href="index.html">ViksitVerse</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu">
+										<ul>
+											<li><a href="index.html">Home</a></li>
+											<li><a href="pg1.html">Mission Section</a></li>
+											<li><a href="generic.html">SDG Goals</a></li>
+											<li><a href="generic.html">key Initiatives</a></li>
+											<li><a href="generic.html">Join the Movment</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</header>
+					<article id="main">
+						<header>
+							<h2>Scheme Finder 1.0</h2>
+							<p>Join the Movement here by choosing your schemes</p>
+						</header>
+						<section class="wrapper style5">
+							<div class="max-w-3xl mx-auto text-center mt-8 mb-6 px-4">
+  <p class="text-black text-lg">
+    Discover personalized government initiatives based on your gender, income, age group, and social category.
+    Empower yourself with the benefits you deserve under the Viksit Bharat vision.
+  </p>
+</div>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-y-gra100">
+
+  <div class="max-w-xl mx-auto mt-10 p-6 bg-gray-800 rounded-xl shadow-md">
+    <h1 class="text-2xl font-bold mb-4 text-center">Find Government Schemes for You</h1>
+
+    <form id="userForm" class="space-y-4">
+      <div>
+        <label class="block font-semibold">Gender:</label>
+        <select id="gender" class="w-full p-2 border border-gray-600 bg-gray-700 text-white rounded">
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold">Income Level:</label>
+        <select id="income" class="w-full p-2 border border-gray-600 bg-gray-700 text-white rounded">
+          <option>Low</option>
+          <option>Middle</option>
+          <option>High</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold">Category:</label>
+        <select id="category" class="w-full p-2 border border-gray-600 bg-gray-700 text-white rounded">
+          <option>General</option>
+          <option>SC</option>
+          <option>ST</option>
+          <option>OBC</option>
+          <option>EWS</option>
+          <option>Minority</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold">Age Category:</label>
+        <select id="age" class="w-full p-2 border border-gray-600 bg-gray-700 text-white rounded">
+          <option>Below 18</option>
+          <option>18–35</option>
+          <option>36–60</option>
+          <option>Above 60</option>
+        </select>
+      </div>
+
+      <button type="button" onclick="showSchemes()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">
+        Get Schemes
+      </button>
+    </form>
+  </div>
+
+  <div id="schemesResult" class="max-w-xl mx-auto mt-6 p-4 bg-gray-800 rounded-xl shadow-md hidden">
+    <h2 class="text-xl font-semibold mb-2">Recommended Schemes:</h2>
+    <ul id="schemeList" class="list-disc pl-5 space-y-1"></ul>
+  </div>
+
+  <script>
+    const schemeLinks = {
+      "PM Awas Yojana": "https://pmaymis.gov.in/",
+      "Ujjwala Yojana": "https://www.pmuy.gov.in/",
+      "Ayushman Bharat": "https://pmjay.gov.in/",
+      "Digital India Skills Program": "https://www.nielit.gov.in/content/digital-skills",
+      "E-Shram Card": "https://eshram.gov.in/",
+      "Beti Bachao Beti Padhao": "https://wcd.nic.in/bbbp-schemes",
+      "Mahila Samman Savings Certificate": "https://www.indiapost.gov.in/",
+      "Post-Matric Scholarship": "https://scholarships.gov.in/",
+      "Stand-Up India": "https://www.standupmitra.in/",
+      "Nai Udaan": "https://minorityaffairs.gov.in/",
+      "Padho Pardesh": "https://www.ugc.gov.in/ppscheme.aspx",
+      "National Means Cum Merit Scholarship": "https://scholarships.gov.in/",
+      "Pre-Matric Scholarship": "https://scholarships.gov.in/",
+      "Skill India Mission": "https://www.skillindia.gov.in/",
+      "Startup India": "https://www.startupindia.gov.in/",
+      "MUDRA Loan": "https://www.mudra.org.in/",
+      "Atmanirbhar Bharat Rojgar Yojana": "https://labour.gov.in/",
+      "Pradhan Mantri Vaya Vandana Yojana": "https://licindia.in/",
+      "National Pension Scheme for Senior Citizens": "https://npscra.nsdl.co.in/"
+    };
+
+    function showSchemes() {
+      const gender = document.getElementById("gender").value;
+      const income = document.getElementById("income").value;
+      const category = document.getElementById("category").value;
+      const age = document.getElementById("age").value;
+
+      const userData = { gender, income, category, age };
+      localStorage.setItem("userSelection", JSON.stringify(userData));
+
+      let schemes = [];
+
+      if (income === "Low") {
+        schemes.push("PM Awas Yojana", "Ujjwala Yojana", "Ayushman Bharat");
+      }
+      if (income === "Middle") {
+        schemes.push("Digital India Skills Program", "E-Shram Card");
+      }
+      if (gender === "Female") {
+        schemes.push("Beti Bachao Beti Padhao", "Mahila Samman Savings Certificate");
+      }
+      if (category === "SC" || category === "ST") {
+        schemes.push("Post-Matric Scholarship", "Stand-Up India");
+      }
+      if (category === "Minority") {
+        schemes.push("Nai Udaan", "Padho Pardesh");
+      }
+      if (age === "Below 18") {
+        schemes.push("National Means Cum Merit Scholarship", "Pre-Matric Scholarship");
+      } else if (age === "18–35") {
+        schemes.push("Skill India Mission", "Startup India", "MUDRA Loan");
+      } else if (age === "36–60") {
+        schemes.push("Atmanirbhar Bharat Rojgar Yojana");
+      } else if (age === "Above 60") {
+        schemes.push("Pradhan Mantri Vaya Vandana Yojana", "National Pension Scheme for Senior Citizens");
+      }
+
+      schemes = [...new Set(schemes)];
+
+      const list = schemes.map(scheme => {
+        const url = schemeLinks[scheme] || "#";
+        return `<li><a href="${url}" target="_blank" class="text-blue-400 hover:underline">${scheme}</a></li>`;
+      });
+
+      document.getElementById("schemeList").innerHTML = list.join("");
+      document.getElementById("schemesResult").classList.remove("hidden");
+    }
+  </script>
+
+
+						</section>
+					</article>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

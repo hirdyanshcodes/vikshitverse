@@ -1,0 +1,158 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <title>ViksitVerse - SDG Goal Suggestor</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+    <style>
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #111;
+        color: #fff;
+        padding: 20px;
+      }
+
+      h1, h2, h3, h4 {
+        color: #00ffae;
+        text-align: center;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+      }
+
+      select, button {
+        padding: 10px;
+        margin-top: 5px;
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+      }
+
+      button {
+        background-color: #00ffae;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .result {
+        margin-top: 30px;
+        padding: 20px;
+        border: 1px solid #00ffae;
+        border-radius: 10px;
+        background-color: #1a1a1a;
+      }
+    </style>
+  </head>
+  <body class="is-preload">
+    <div id="page-wrapper">
+      <header id="header">
+        <h1><a href="index.html">ViksitVerse</a></h1>
+        <nav id="nav">
+          <ul>
+            <li class="special">
+              <a href="#menu" class="menuToggle"><span>Menu</span></a>
+              <div id="menu">
+               <ul>
+											<li><a href="index.html">Home</a></li>
+											<li><a href="pg1.html">Mission Section</a></li>
+											<li><a href="generic.html">SDG Goals</a></li>
+											<li><a href="generic.html">key Initiatives</a></li>
+											<li><a href="generic.html">Join the Movment</a></li>
+										</ul>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <article id="main">
+        <header>
+          <h2>🌍 SDG Goal Suggestor</h2>
+          <p>Get personalized SDG tasks based on your interest, skills, and region.</p>
+        </header>
+        <section class="wrapper style5">
+          <div class="inner">
+            <label for="interest">What are you most interested in?</label>
+            <select id="interest">
+              <option value="education">Education</option>
+              <option value="climate">Climate Change</option>
+              <option value="equality">Gender Equality</option>
+              <option value="health">Health & Well-being</option>
+              <option value="poverty">Poverty Eradication</option>
+              <option value="cleanwater">Clean Water</option>
+            </select>
+
+            <label for="skill">What's a skill you can offer?</label>
+            <select id="skill">
+              <option value="teaching">Teaching</option>
+              <option value="coding">Coding</option>
+              <option value="volunteering">Volunteering</option>
+              <option value="campaigning">Social Media / Campaigning</option>
+              <option value="manual">Manual Labor</option>
+            </select>
+
+            <label for="location">Where do you live?</label>
+            <select id="location">
+              <option value="urban">Urban Area</option>
+              <option value="rural">Rural Area</option>
+              <option value="coastal">Coastal Area</option>
+              <option value="mountain">Mountain Region</option>
+            </select>
+
+            <button onclick="suggestGoal()">Get My SDG Task</button>
+            <div class="result" id="resultBox" style="display: none;"></div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/jquery.scrollex.min.js"></script>
+    <script src="assets/js/jquery.scrolly.min.js"></script>
+    <script src="assets/js/browser.min.js"></script>
+    <script src="assets/js/breakpoints.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+      function suggestGoal() {
+        const interest = document.getElementById('interest').value;
+        const skill = document.getElementById('skill').value;
+        const location = document.getElementById('location').value;
+        let goal = '';
+        let task = '';
+        if (interest === 'education' && skill === 'teaching') {
+          goal = 'SDG 4: Quality Education';
+          task = 'Volunteer to teach underprivileged children in your community or help someone with digital literacy.';
+        } else if (interest === 'climate' && (location === 'urban' || location === 'coastal')) {
+          goal = 'SDG 13: Climate Action';
+          task = 'Organize a local climate awareness campaign or initiate a waste segregation program.';
+        } else if (interest === 'equality' && skill === 'campaigning') {
+          goal = 'SDG 5: Gender Equality';
+          task = 'Run a social media campaign to promote girls’ education or women’s rights.';
+        } else if (interest === 'health' && skill === 'volunteering') {
+          goal = 'SDG 3: Good Health and Well-being';
+          task = 'Help at a local health camp or donate to a mental health support line.';
+        } else if (interest === 'poverty') {
+          goal = 'SDG 1: No Poverty';
+          task = 'Start a donation drive or create a resource-sharing group in your area.';
+        } else if (interest === 'cleanwater' && location === 'rural') {
+          goal = 'SDG 6: Clean Water and Sanitation';
+          task = 'Raise awareness on safe drinking water and help install filters or tanks if possible.';
+        } else {
+          goal = 'SDG 17: Partnerships for the Goals';
+          task = 'Collaborate with a local NGO or online community to work on a shared goal.';
+        }
+
+        const resultBox = document.getElementById('resultBox');
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `<h2>🎯 Your Assigned Goal:</h2>
+                               <p><strong>${goal}</strong></p>
+                               <h3>✅ Your Task:</h3>
+                               <p>${task}</p>`;
+      }
+    </script>
+  </body>
+</html>
